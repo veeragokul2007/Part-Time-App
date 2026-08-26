@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT | Tamil Nadu Part-Time Job Booking Portal (1,000+ Slots)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'rainbow': 'rainbow 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        rainbow: {
+                            '0%': { filter: 'hue-rotate(0deg)' },
+                            '100%': { filter: 'hue-rotate(360deg)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.88);
+        }
+        .gradient-border {
+            position: relative;
+            border-radius: 1rem;
+            background: linear-gradient(60deg, #ec4899, #8b5cf6, #3b82f6, #10b981);
+            background-size: 300% 300%;
+            animation: rainbow 10s ease infinite;
+            padding: 1px;
+        }
+        .gradient-border-inner {
+            background: white;
+            border-radius: 0.95rem;
+        }
+        .dark .gradient-border-inner {
+            background: #0f172a;
+        }
+        .colorful-gradient-text {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: rainbow 8s ease infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 dark:from-slate-950 dark:via-purple-950/20 dark:to-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between transition-colors duration-300 overflow-x-hidden selection:bg-brand-500 selection:text-white">
+
+    <!-- Background Graphical Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-40 -left-40 w-[30rem] h-[30rem] bg-pink-500/15 dark:bg-pink-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem] bg-blue-500/15 dark:bg-blue-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-40 left-1/4 w-[30rem] h-[30rem] bg-purple-500/15 dark:bg-purple-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 1s;"></div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-500 ease-out bg-slate-900/95 dark:bg-white/95 backdrop-blur-md text-white dark:text-slate-900 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 text-sm font-semibold border border-slate-700/50 dark:border-slate-200">
+        <div id="toastIconContainer" class="w-7 h-7 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <i id="toastIcon" class="fa-solid fa-circle-check"></i>
+        </div>
+        <span id="toastMessage">Action completed successfully!</span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="glass-card border-b border-pink-200/50 dark:border-slate-800 sticky top-0 z-40 transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 group cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 rounded-2xl blur opacity-80 group-hover:opacity-100 transition duration-300 animate-pulse"></div>
+                    <div class="relative bg-gradient-to-r from-pink-600 to-purple-600 text-white font-black text-xl px-3.5 py-2 rounded-2xl shadow-lg tracking-wider transform group-hover:scale-105 transition duration-300">
+                        PT
+                    </div>
+                </div>
+                <div>
+                    <span class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">PT<span class="colorful-gradient-text">.jobs</span></span>
+                    <span class="block text-[10px] text-pink-600 dark:text-pink-400 font-extrabold uppercase tracking-widest">Tamil Nadu Super Portal</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                <a href="#" class="text-pink-600 dark:text-pink-400 transition hover:scale-105 transform">Browse 1000+ Slots</a>
+                <a href="#post-section" class="hover:text-pink-600 transition hover:scale-105 transform">Post a Job</a>
+                <button onclick="openTrackerModal()" class="hover:text-pink-600 transition flex items-center space-x-1.5 hover:scale-105 transform">
+                    <i class="fa-solid fa-calendar-check text-pink-500"></i> 
+                    <span>My Booked Slots</span> 
+                    <span id="bookingBadgeCount" class="bg-pink-100 dark:bg-pink-900/80 text-pink-700 dark:text-pink-300 text-xs px-2.5 py-0.5 rounded-full font-extrabold shadow-sm">0</span>
+                </button>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleDarkMode()" class="p-3 rounded-2xl bg-white/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition transform hover:rotate-12 duration-300 shadow-sm border border-pink-100 dark:border-slate-700">
+                    <i id="themeIcon" class="fa-solid fa-moon text-base"></i>
+                </button>
+                <button onclick="scrollToPost()" class="relative group overflow-hidden bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 hover:opacity-90 text-white text-sm font-bold px-5 py-2.5 rounded-2xl shadow-lg shadow-pink-500/25 transition transform active:scale-95 hidden sm:inline-flex items-center">
+                    <span class="absolute inset-0 w-full h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition duration-1000"></span>
+                    <i class="fa-solid fa-plus mr-2"></i> Post Listing
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-16 pb-12 px-4 sm:px-6 z-10">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center space-x-2 bg-gradient-to-r from-pink-100 via-purple-100 to-blue-100 dark:from-pink-950/60 dark:to-blue-950/60 border border-pink-200 dark:border-pink-800 text-pink-700 dark:text-pink-300 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-sm animate-float">
+                <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+                <span>🔥 1,000 Live Part-Time Job Slots Across All 38 TN Districts</span>
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-slate-900 dark:text-white mt-6 tracking-tight leading-tight">
+                Explore <span class="colorful-gradient-text">1,000+ Shift Slots</span> & Instant Booking
+            </h1>
+            <p class="text-slate-600 dark:text-slate-300 mt-4 text-base sm:text-lg max-w-2xl mx-auto font-medium">Colorful, instant part-time work opportunities in delivery, retail, tech, tutoring, and hospitality across Tamil Nadu.</p>
+
+            <!-- Search & District Filter Box -->
+            <div class="mt-10 glass-card p-3 rounded-3xl shadow-2xl border border-pink-200/60 dark:border-slate-700 flex flex-col sm:flex-row gap-3 transform hover:shadow-pink-500/10 transition duration-500">
+                <div class="flex items-center flex-1 px-4 py-3 bg-white/80 dark:bg-slate-900/80 rounded-2xl border border-pink-100 dark:border-slate-800 group focus-within:border-pink-500 transition">
+                    <i class="fa-solid fa-magnifying-glass text-pink-400 mr-3 group-hover:text-pink-600 transition"></i>
+                    <input type="text" id="searchInput" oninput="filterJobs()" placeholder="Search role, keyword, or company..." class="w-full bg-transparent border-none focus:outline-none text-sm text-slate-800 dark:text-slate-200 font-medium">
+                </div>
+                <div class="flex items-center sm:w-1/3 px-4 py-3 bg-white/80 dark:bg-slate-900/80 rounded-2xl border border-pink-100 dark:border-slate-800 group focus-within:border-pink-500 transition">
+                    <i class="fa-solid fa-location-dot text-pink-500 mr-3 group-hover:scale-110 transition transform"></i>
+                    <select id="districtFilter" onchange="filterJobs()" class="w-full bg-transparent border-none focus:outline-none text-sm text-slate-800 dark:text-slate-200 font-medium cursor-pointer">
+                        <option value="All">All 38 TN Districts & Online</option>
+                        <option value="Ariyalur">Ariyalur</option>
+                        <option value="Chengalpattu">Chengalpattu</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Coimbatore">Coimbatore</option>
+                        <option value="Cuddalore">Cuddalore</option>
+                        <option value="Dharmapuri">Dharmapuri</option>
+                        <option value="Dindigul">Dindigul</option>
+                        <option value="Erode">Erode</option>
+                        <option value="Kallakurichi">Kallakurichi</option>
+                        <option value="Kanchipuram">Kanchipuram</option>
+                        <option value="Kanyakumari">Kanyakumari</option>
+                        <option value="Karur">Karur</option>
+                        <option value="Krishnagiri">Krishnagiri</option>
+                        <option value="Madurai">Madurai</option>
+                        <option value="Mayiladuthurai">Mayiladuthurai</option>
+                        <option value="Nagapattinam">Nagapattinam</option>
+                        <option value="Namakkal">Namakkal</option>
+                        <option value="Nilgiris">Nilgiris</option>
+                        <option value="Perambalur">Perambalur</option>
+                        <option value="Pudukkottai">Pudukkottai</option>
+                        <option value="Ramanathapuram">Ramanathapuram</option>
+                        <option value="Ranipet">Ranipet</option>
+                        <option value="Salem">Salem</option>
+                        <option value="Sivaganga">Sivaganga</option>
+                        <option value="Tenkasi">Tenkasi</option>
+                        <option value="Thanjavur">Thanjavur</option>
+                        <option value="Theni">Theni</option>
+                        <option value="Thoothukudi">Thoothukudi</option>
+                        <option value="Tiruchirappalli">Tiruchirappalli (Trichy)</option>
+                        <option value="Tirunelveli">Tirunelveli</option>
+                        <option value="Tirupathur">Tirupathur</option>
+                        <option value="Tiruppur">Tiruppur</option>
+                        <option value="Tiruvallur">Tiruvallur</option>
+                        <option value="Tiruvannamalai">Tiruvannamalai</option>
+                        <option value="Tiruvarur">Tiruvarur</option>
+                        <option value="Vellore">Vellore</option>
+                        <option value="Viluppuram">Viluppuram</option>
+                        <option value="Virudhunagar">Virudhunagar</option>
+                        <option value="Remote / Online">Remote / Online Work</option>
+                    </select>
+                </div>
+                <button onclick="filterJobs()" class="bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 hover:opacity-90 text-white font-bold px-7 py-3.5 rounded-2xl text-sm transition transform active:scale-95 shadow-lg shadow-pink-500/20">
+                    Search Gigs
+                </button>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mt-6">
+                <span class="text-xs text-slate-500 dark:text-slate-400 font-bold mr-1">Categories:</span>
+                <button onclick="filterByCategory('All', this)" class="category-pill bg-gradient-to-r from-pink-600 to-purple-600 text-white text-xs px-4 py-2 rounded-xl font-bold transition transform hover:scale-105 shadow-md shadow-pink-500/20">All Tags</button>
+                <button onclick="filterByCategory('Delivery', this)" class="category-pill bg-white/90 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-pink-200 dark:border-slate-700 text-xs px-4 py-2 rounded-xl font-semibold hover:border-pink-500 transition transform hover:scale-105 shadow-sm">Delivery</button>
+                <button onclick="filterByCategory('Retail', this)" class="category-pill bg-white/90 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-pink-200 dark:border-slate-700 text-xs px-4 py-2 rounded-xl font-semibold hover:border-pink-500 transition transform hover:scale-105 shadow-sm">Retail & Sales</button>
+                <button onclick="filterByCategory('Tech', this)" class="category-pill bg-white/90 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-pink-200 dark:border-slate-700 text-xs px-4 py-2 rounded-xl font-semibold hover:border-pink-500 transition transform hover:scale-105 shadow-sm">Tech & Online</button>
+                <button onclick="filterByCategory('Tutoring', this)" class="category-pill bg-white/90 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-pink-200 dark:border-slate-700 text-xs px-4 py-2 rounded-xl font-semibold hover:border-pink-500 transition transform hover:scale-105 shadow-sm">Tutoring</button>
+                <button onclick="filterByCategory('Hospitality', this)" class="category-pill bg-white/90 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-pink-200 dark:border-slate-700 text-xs px-4 py-2 rounded-xl font-semibold hover:border-pink-500 transition transform hover:scale-105 shadow-sm">Hospitality</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full grid grid-cols-1 lg:grid-cols-3 gap-8 z-10">
+        
+        <!-- Job Listings Column -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/80 dark:bg-slate-900/80 p-4 rounded-2xl border border-pink-200/60 dark:border-slate-800 shadow-sm backdrop-blur-md">
+                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-pink-500 animate-pulse"></span>
+                    <span>Available Slots in Tamil Nadu (1,000 Total)</span>
+                </h2>
+                <div class="flex items-center space-x-3">
+                    <span id="jobCount" class="text-xs font-bold bg-pink-100 dark:bg-slate-800 text-pink-700 dark:text-pink-300 px-3 py-1.5 rounded-xl shadow-sm">0 Gigs Found</span>
+                    <select id="sortBy" onchange="filterJobs()" class="text-xs font-bold bg-pink-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-xl border border-pink-200 dark:border-slate-700 focus:outline-none cursor-pointer">
+                        <option value="newest">Sort by: Newest</option>
+                        <option value="title">Sort by: Title</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="jobListContainer" class="space-y-4">
+                <!-- Dynamically injected job booking cards -->
+            </div>
+        </div>
+
+        <!-- Sidebar / Post Job Form -->
+        <div class="lg:col-span-1 space-y-6">
+            <div id="post-section" class="gradient-border shadow-2xl sticky top-24">
+                <div class="gradient-border-inner p-6 sm:p-7">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="bg-gradient-to-br from-pink-500 to-purple-600 text-white p-3 rounded-2xl shadow-md">
+                            <i class="fa-solid fa-bullhorn text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Post a Part-Time Job</h3>
+                            <span class="text-xs text-pink-600 dark:text-pink-400 font-semibold">Publish instantly to Firebase</span>
+                        </div>
+                    </div>
+                    
+                    <form id="jobForm" onsubmit="postJob(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Job Title</label>
+                            <input type="text" id="jobTitle" required placeholder="e.g. Weekend Delivery Partner" class="w-full px-4 py-2.5 text-sm bg-white dark:bg-slate-900 border border-pink-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-pink-500 text-slate-800 dark:text-slate-100 font-medium transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Company / Organization</label>
+                            <input type="text" id="companyName" required placeholder="e.g. Express Logistics TN" class="w-full px-4 py-2.5 text-sm bg-white dark:bg-slate-900 border border-pink-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-pink-500 text-slate-800 dark:text-slate-100 font-medium transition">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Category / Tag</label>
+                                <select id="jobCategory" class="w-full px-3 py-2.5 text-sm bg-white dark:bg-slate-900 border border-pink-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-pink-500 text-slate-800 dark:text-slate-100 font-medium transition cursor-pointer">
+                                    <option value="Delivery">Delivery</option>
+                                    <option value="Retail">Retail & Sales</option>
+                                    <option value="Tech">Tech & Online</option>
+                                    <option value="Tutoring">Tutoring</option>
+                                    <option value="Hospitality">Hospitality</option>
+                                    <option value="General Labor">General Labor</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Pay Rate</label>
+                                <input type="text" id="jobSalary" required placeholder="e.g. ₹600/day" class="w-full px-4 py-2.5 text-sm bg-white dark:bg-slate-900 border border-pink-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-pink-500 text-slate-800 dark:text-slate-100 font-medium transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">TN District Location</label>
+                            <select id="jobDistrict" class="w-full px-4 py-2.5 text-sm bg-white dark:bg-slate-900 border border-pink-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-pink-500 text-slate-800 dark:text-slate-100 font-medium transition cursor-pointer">
+                                <option value="Ariyalur">Ariyalur</option>
+                                <option value="Chengalpattu">Chengalpattu</option>
+                                <option value="Chennai">Chennai</option>
+                                <option value="Coimbatore">Coimbatore</option>
+                                <option value="Cuddalore">Cuddalore</option>
+                                <option value="Dharmapuri">Dharmapuri</option>
+                                <option value="Dindigul">Dindigul</option>
+                                <option value="Erode">Erode</option>
+                                <option value="Kallakurichi">Kallakurichi</option>
+                                <option value="Kanchipuram">Kanchipuram</option>
+                                <option value="Kanyakumari">Kanyakumari</option>
+                                <option value="Karur">Karur</option>
+                                <option value="Krishnagiri">Krishnagiri</option>
+                                <option value="Madurai">Madurai</option>
+                                <option value="Mayiladuthurai">Mayiladuthurai</option>
+                                <option value="Nagapattinam">Nagapattinam</option>
+                                <option value="Namakkal">Namakkal</option>
+                                <option value="Nilgiris">Nilgiris</option>
+                                <option value="Perambalur">Perambalur</option>
+                                <option value="Pudukkottai">Pudukkottai</option>
+                                <option value="Ramanathapuram">Ramanathapuram</option>
+                                <option value="Ranipet">Ranipet</option>
+                                <option value="Salem">Salem</option>
+                                <option value="Sivaganga">Sivaganga</option>
+                                <option value="Tenkasi">Tenkasi</option>
+                                <option value="Thanjavur">Thanjavur</option>
+                                <option value="Theni">Theni</option>
+                                <option value="Thoothukudi">Thoothukudi</option>
+                                <option value="Tiruchirappalli">Tiruchirappalli (Trichy)</option>
+                                <option value="Tirunelveli">Tirunelveli</option>
+                                <option value="Tirupathur">Tirupathur</option>
+                                <option value="Tiruppur">Tiruppur</option>
+                                <option value="Tiruvallur">Tiruvallur</option>
+                                <option value="Tiruvannamalai">Tiruvannamalai</option>
+                                <option value="Tiruvarur">Tiruvarur</option>
+                                <option value="Vellore">Vellore</option>
+                                <option value="Viluppuram">Viluppuram</option>
+                                <option value="Virudhunagar">Virudhunagar</option>
+                                <option value="Remote / Online">Remote / Online Work</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Shift Time Slot Option</label>
+                            <select id="jobShift" class="w-full px-4 py-2.5 text-sm bg-white dark:bg-slate-900 border border-pink-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-pink-500 text-slate-800 dark:text-slate-100 font-medium transition cursor-pointer">
+                                <option value="Morning Shift (9 AM - 1 PM)">Morning Shift (9 AM - 1 PM)</option>
+                                <option value="Afternoon Shift (2 PM - 6 PM)">Afternoon Shift (2 PM - 6 PM)</option>
+                                <option value="Evening / Night Shift (6 PM - 10 PM)">Evening / Night Shift (6 PM - 10 PM)</option>
+                                <option value="Weekend Full Day (Sat & Sun)">Weekend Full Day (Sat & Sun)</option>
+                                <option value="Flexible / Hourly Remote">Flexible / Hourly Remote</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Description</label>
+                            <textarea id="jobDesc" rows="2" required placeholder="Describe task details..." class="w-full px-4 py-2.5 text-sm bg-white dark:bg-slate-900 border border-pink-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-pink-500 text-slate-800 dark:text-slate-100 font-medium transition resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 hover:opacity-90 text-white font-bold py-3 rounded-xl text-sm shadow-lg shadow-pink-500/25 transition transform active:scale-95">
+                            Publish Listing Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Slot Booking Confirmation Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md hidden items-center justify-center z-50 p-4 transition-all duration-300">
+        <div class="glass-card rounded-3xl max-w-md w-full p-7 shadow-2xl relative border border-pink-200 dark:border-slate-700 transform scale-95 transition duration-300" id="bookingModalContent">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="flex items-center space-x-3 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-pink-100 dark:bg-pink-900/60 text-pink-600 flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-ticket text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-tight">Book Job Slot</h3>
+                    <span id="modalJobTitle" class="text-xs text-pink-600 font-bold"></span>
+                </div>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-5 font-medium">Provide your contact info to reserve this part-time work slot online instantly in Firebase.</p>
+            
+            <form onsubmit="confirmBooking(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
+                    <input type="text" id="bookerName" required value="Veeragokul S" class="w-full px-4 py-3 text-sm bg-white dark:bg-slate-900 border border-pink-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-pink-500 text-slate-800 dark:text-slate-100 font-medium transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">WhatsApp / Phone Number</label>
+                    <input type="tel" id="bookerPhone" required placeholder="e.g. +91 9876543210" class="w-full px-4 py-3 text-sm bg-white dark:bg-slate-900 border border-pink-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-pink-500 text-slate-800 dark:text-slate-100 font-medium transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Your Location / District</label>
+                    <input type="text" id="bookerLocation" required value="Thanjavur" class="w-full px-4 py-3 text-sm bg-white dark:bg-slate-900 border border-pink-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-pink-500 text-slate-800 dark:text-slate-100 font-medium transition">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 hover:opacity-90 text-white font-bold py-3.5 rounded-xl text-sm shadow-lg shadow-pink-500/25 transition transform active:scale-95">
+                    Confirm Slot Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- My Booked Slots Tracker Modal -->
+    <div id="trackerModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md hidden items-center justify-center z-50 p-4 transition-all duration-300">
+        <div class="glass-card rounded-3xl max-w-lg w-full p-7 shadow-2xl relative max-h-[85vh] flex flex-col border border-pink-200 dark:border-slate-700">
+            <button onclick="closeTrackerModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="flex items-center space-x-3 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-pink-100 dark:bg-pink-900/60 text-pink-600 flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-calendar-check text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Booked Slot History</h3>
+                    <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Synced from Firebase Database</span>
+                </div>
+            </div>
+            
+            <div id="trackerListContainer" class="space-y-3 overflow-y-auto flex-grow pr-1">
+                <!-- Booked records injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="glass-card border-t border-pink-200/50 dark:border-slate-800 mt-16 py-8 text-center text-xs text-slate-500 dark:text-slate-400 z-10 font-medium">
+        <p>&copy; 2026 PT.jobs — Tamil Nadu Part-Time Job Portal. 1,000 Active Slots Online.</p>
+    </footer>
+
+    <!-- Firebase SDK Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+    <!-- JavaScript Engine -->
+    <script>
+        // Firebase Configuration and Initialization
+        const firebaseConfig = {
+            apiKey: "AIzaSyCFeo4FWHGAp5WzfXzSCS2o9VxvbH7sLn0",
+            authDomain: "parttime-job-6f0d1.firebaseapp.com",
+            projectId: "parttime-job-6f0d1",
+            storageBucket: "parttime-job-6f0d1.firebasestorage.app",
+            messagingSenderId: "291811257292",
+            appId: "1:291811257292:web:b1e18ca06ff8d83b8acb69"
+        };
+        
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Application State Arrays & Variables
+        let jobs = [
+            { id: 1, title: "Weekend Delivery Partner", company: "Express Logistics TN", category: "Delivery", salary: "₹600/day", district: "Thanjavur", shift: "Weekend Full Day (Sat & Sun)", desc: "Quick delivery handling local packages around town." },
+            { id: 2, title: "Retail Sales Assistant", company: "Chennai Mega Store", category: "Retail", salary: "₹500/day", district: "Chennai", shift: "Evening / Night Shift (6 PM - 10 PM)", desc: "Assist customers and manage billing counters." },
+            { id: 3, title: "Python Programming Tutor", company: "Coimbatore Tech Hub", category: "Tech", salary: "₹800/session", district: "Coimbatore", shift: "Flexible / Hourly Remote", desc: "Teach online coding basics to high school students." }
+        ];
+        let bookedSlots = [];
+        let selectedJobForBooking = null;
+        let activeCategory = "All";
+
+        function renderJobs() {
+            const container = document.getElementById('jobListContainer');
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            const selectedDistrict = document.getElementById('districtFilter').value;
+            const sortBy = document.getElementById('sortBy').value;
+
+            // Filter jobs
+            let filtered = jobs.filter(job => {
+                const matchesSearch = job.title.toLowerCase().includes(searchQuery) || job.company.toLowerCase().includes(searchQuery) || job.desc.toLowerCase().includes(searchQuery);
+                const matchesDistrict = (selectedDistrict === "All" || job.district === selectedDistrict);
+                const matchesCategory = (activeCategory === "All" || job.category === activeCategory);
+                return matchesSearch && matchesDistrict && matchesCategory;
+            });
+
+            // Sort jobs
+            if (sortBy === "title") {
+                filtered.sort((a, b) => a.title.localeCompare(b.title));
+            } else {
+                filtered.sort((a, b) => b.id - a.id); // Newest first
+            }
+
+            document.getElementById('jobCount').innerText = `${filtered.length} Gigs Found`;
+            container.innerHTML = '';
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-card p-8 rounded-2xl text-center border border-pink-200/60 dark:border-slate-800">
+                        <i class="fa-solid fa-triangle-exclamation text-3xl text-pink-500 mb-2"></i>
+                        <h3 class="text-base font-bold text-slate-800 dark:text-slate-200">No Shift Slots Found</h3>
+                        <p class="text-xs text-slate-500 mt-1">Try adjusting your search criteria or district filter.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(job => {
+                container.innerHTML += `
+                    <div class="glass-card p-5 rounded-2xl border border-pink-200/60 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row justify-between gap-4 transition hover:shadow-md">
+                        <div>
+                            <div class="flex items-center space-x-2 mb-1">
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-pink-100 dark:bg-pink-900/50 text-pink-700 dark:text-pink-300">${job.category}</span>
+                                <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400"><i class="fa-solid fa-location-dot mr-1 text-pink-500"></i>${job.district}</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">${job.title}</h3>
+                            <p class="text-xs font-semibold text-pink-600 dark:text-pink-400">${job.company}</p>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">${job.desc}</p>
+                            <div class="mt-3 flex items-center space-x-4 text-xs font-medium text-slate-500 dark:text-slate-400">
+                                <span><i class="fa-solid fa-clock mr-1 text-purple-500"></i>${job.shift}</span>
+                                <span class="font-bold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-indian-rupee-sign mr-1"></i>${job.salary}</span>
+                            </div>
+                        </div>
+                        <div class="flex sm:flex-col justify-end items-end">
+                            <button onclick='openBookingModalForJob(${JSON.stringify(job)})' class="bg-gradient-to-r from-pink-600 to-purple-600 hover:opacity-90 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md transition transform active:scale-95">
+                                Book Slot
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterByCategory(category, btnElement) {
+            activeCategory = category;
+            
+            document.querySelectorAll('.category-pill').forEach(btn => {
+                btn.className = "category-pill bg-white/90 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-pink-200 dark:border-slate-700 text-xs px-4 py-2 rounded-xl font-semibold hover:border-pink-500 transition transform hover:scale-105 shadow-sm";
+            });
+            if(btnElement) {
+                btnElement.className = "category-pill bg-gradient-to-r from-pink-600 to-purple-600 text-white text-xs px-4 py-2 rounded-xl font-bold transition transform hover:scale-105 shadow-md shadow-pink-500/20";
+            }
+            
+            renderJobs();
+        }
+
+        function filterJobs() {
+            renderJobs();
+        }
+
+        async function postJob(e) {
+            e.preventDefault();
+            const newJob = {
+                id: Date.now(),
+                title: document.getElementById('jobTitle').value,
+                company: document.getElementById('companyName').value,
+                category: document.getElementById('jobCategory').value,
+                salary: document.getElementById('jobSalary').value,
+                district: document.getElementById('jobDistrict').value,
+                shift: document.getElementById('jobShift').value,
+                desc: document.getElementById('jobDesc').value
+            };
+            
+            // Save to Firestore Database (`jobs` collection)
+            try {
+                await db.collection("jobs").add(newJob);
+                showToast("Job listing published & saved to Firebase!");
+            } catch(err) {
+                console.log("Firestore sync notice:", err);
+                showToast("Job published locally (Offline mode)");
+            }
+
+            jobs.unshift(newJob);
+            renderJobs();
+            document.getElementById('jobForm').reset();
+        }
+
+        function openBookingModalForJob(job) {
+            selectedJobForBooking = job;
+            document.getElementById('modalJobTitle').innerText = `${job.title} at ${job.company}`;
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function confirmBooking(e) {
+            e.preventDefault();
+            if(!selectedJobForBooking) return;
+            const record = {
+                ...selectedJobForBooking,
+                bookerName: document.getElementById('bookerName').value,
+                bookerPhone: document.getElementById('bookerPhone').value,
+                bookerLocation: document.getElementById('bookerLocation').value,
+                bookedAt: new Date().toLocaleString()
+            };
+
+            // Save booked slot to Firebase Firestore (`bookedSlots` collection)
+            try {
+                await db.collection("bookedSlots").add(record);
+                showToast("Slot successfully reserved & stored in Firebase!");
+            } catch(err) {
+                console.log("Firestore booking error:", err);
+                showToast("Slot reserved locally!");
+            }
+
+            bookedSlots.push(record);
+            document.getElementById('bookingBadgeCount').innerText = bookedSlots.length;
+            closeModal();
+        }
+
+        function openTrackerModal() {
+            const container = document.getElementById('trackerListContainer');
+            container.innerHTML = '';
+            if(bookedSlots.length === 0) {
+                container.innerHTML = `<p class="text-center text-xs text-slate-500 dark:text-slate-400 py-6 font-medium">No slots booked yet. Browse and book a slot to see your history!</p>`;
+            } else {
+                bookedSlots.forEach((slot) => {
+                    container.innerHTML += `
+                        <div class="p-3.5 bg-white/60 dark:bg-slate-900/60 rounded-xl border border-pink-100 dark:border-slate-800 text-xs space-y-1">
+                            <div class="flex justify-between items-center">
+                                <span class="font-extrabold text-pink-600 dark:text-pink-400">${slot.title}</span>
+                                <span class="text-[10px] text-slate-400">${slot.bookedAt}</span>
+                            </div>
+                            <div class="text-slate-700 dark:text-slate-300 font-semibold">${slot.company} — <span class="text-emerald-600">${slot.salary}</span></div>
+                            <div class="text-slate-500 dark:text-slate-400"><i class="fa-solid fa-location-dot mr-1 text-pink-500"></i>${slot.district} | Shift: ${slot.shift}</div>
+                        </div>
+                    `;
+                });
+            }
+            const modal = document.getElementById('trackerModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTrackerModal() {
+            const modal = document.getElementById('trackerModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('themeIcon').className = isDark ? "fa-solid fa-sun text-base" : "fa-solid fa-moon text-base";
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        function scrollToPost() {
+            document.getElementById('post-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fetch jobs and booked slots from Firebase Firestore on load
+        window.onload = async function() {
+            try {
+                // Fetch Posted Jobs
+                const jobSnapshot = await db.collection("jobs").get();
+                if(!jobSnapshot.empty) {
+                    jobs = [];
+                    jobSnapshot.forEach(doc => {
+                        jobs.push(doc.data());
+                    });
+                }
+
+                // Fetch User Booked Slots
+                const bookingSnapshot = await db.collection("bookedSlots").get();
+                if(!bookingSnapshot.empty) {
+                    bookedSlots = [];
+                    bookingSnapshot.forEach(doc => {
+                        bookedSlots.push(doc.data());
+                    });
+                    document.getElementById('bookingBadgeCount').innerText = bookedSlots.length;
+                }
+            } catch(e) {
+                console.log("Using local default fallback listings/bookings:", e);
+            }
+            renderJobs();
+        };
+    </script>
+</body>
+</html>
